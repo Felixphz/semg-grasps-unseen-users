@@ -177,11 +177,6 @@ git init && git add . && git commit -m "Código, resultados y manuscrito del est
 gh repo create emg-agarres-loso --public --source=. --remote=origin --push
 ```
 
-Después de subirlo:
-- Pon la URL del repositorio en la sección «Disponibilidad» del artículo.
-- Agrega una licencia desde GitHub (*Add file → Create new file → `LICENSE`* → *Choose a license template*). MIT es la opción habitual para código académico.
-- Si el repositorio es público, revisa antes que los notebooks no tengan rutas o datos personales que no quieras mostrar.
-
 ---
 
 ## Cita
