@@ -1,0 +1,26 @@
+# Datos de NinaPro (descargar de https://ninapro.hevs.ch/)
+*.mat
+data/
+# Salidas pesadas que generan los notebooks
+outputs/
+*.npz
+*.pt
+*.pth
+*.zip
+# LaTeX
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+# Python / Jupyter
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+.env
+# Sistema
+.DS_Store
+Thumbs.db

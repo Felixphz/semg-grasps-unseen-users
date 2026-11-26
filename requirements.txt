@@ -1,0 +1,9 @@
+numpy
+scipy
+pandas
+matplotlib
+scikit-learn
+joblib
+torch
+umap-learn   # opcional: los notebooks usan t-SNE si no está instalado
+jupyterlab
