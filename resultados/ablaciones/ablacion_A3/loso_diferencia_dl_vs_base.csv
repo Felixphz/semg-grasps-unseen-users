@@ -1,0 +1,26 @@
+nivel,métrica,DL − base (media),desv.,sujetos donde gana DL
+ventana,sil_grasp_test,-0.019,0.019,2/10
+ventana,knn_acc,0.069,0.029,10/10
+ventana,knn_bacc,0.071,0.032,10/10
+ventana,centroid_acc,0.222,0.081,10/10
+ventana,centroid_margin,0.113,0.068,10/10
+ventana,ari_test,0.011,0.025,7/10
+ventana,nmi_test,-0.009,0.031,3/10
+ventana,sil_subject_train,-0.013,0.006,10/10
+ventana,subject_probe,-0.345,0.013,10/10
+ventana suavizada (N=12),sil_grasp_test,0.056,0.025,10/10
+ventana suavizada (N=12),knn_acc,0.133,0.039,10/10
+ventana suavizada (N=12),knn_bacc,0.136,0.047,10/10
+ventana suavizada (N=12),centroid_acc,0.209,0.064,10/10
+ventana suavizada (N=12),centroid_margin,0.11,0.065,10/10
+ventana suavizada (N=12),ari_test,0.064,0.035,9/10
+ventana suavizada (N=12),nmi_test,0.044,0.03,10/10
+ventana suavizada (N=12),sil_subject_train,-0.019,0.008,9/10
+repetición (ref.),sil_grasp_test,0.153,0.028,10/10
+repetición (ref.),knn_acc,0.207,0.056,10/10
+repetición (ref.),knn_bacc,0.208,0.057,10/10
+repetición (ref.),centroid_acc,0.235,0.109,10/10
+repetición (ref.),centroid_margin,0.109,0.058,10/10
+repetición (ref.),ari_test,0.087,0.044,10/10
+repetición (ref.),nmi_test,0.038,0.018,10/10
+repetición (ref.),sil_subject_train,0.037,0.011,0/10

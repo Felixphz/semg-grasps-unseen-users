@@ -1,0 +1,25 @@
+{
+ "ABLATION": "A2",
+ "LOSO_SUBJECTS": [
+  2,
+  6,
+  10,
+  14,
+  18,
+  22,
+  26,
+  30,
+  34,
+  38
+ ],
+ "AUG_BEFORE_EA": true,
+ "LOSS": "ce",
+ "ADVERSARIAL": false,
+ "ADV_WEIGHT": 0.1,
+ "CROSS_SUBJECT_POSITIVES": false,
+ "SAMPLER": "random",
+ "USE_EA": false,
+ "ACTIVITY_GATE": true,
+ "EPOCHS": 125,
+ "SEED": 42
+}

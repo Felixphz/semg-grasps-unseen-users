@@ -1,6 +1,6 @@
 # Información del sujeto y reconocimiento de agarres funcionales en representaciones de sEMG para usuarios no vistos
 
-Código, resultados y manuscrito de un estudio que compara una red convolucional 1D con seis líneas base de características clásicas para reconocer los **23 agarres funcionales de NinaPro DB2 (Ejercicio C)** en personas que no participaron en el entrenamiento. Todo se evalúa con **validación dejando un sujeto fuera (LOSO)** sobre los 40 sujetos.
+Código y resultados de un estudio que compara una red convolucional 1D con seis líneas base de características clásicas para reconocer los **23 agarres funcionales de NinaPro DB2 (Ejercicio C)** en personas que no participaron en el entrenamiento. Todo se evalúa con **validación dejando un sujeto fuera (LOSO)** sobre los 40 sujetos.
 
 La pregunta no es solo qué tan bien se reconoce el agarre en un usuario nuevo. También se mide **cuánta información de la persona conserva la representación** y cuánto de la exactitud que se logra dentro de cada persona se conserva al pasar a otra.
 
@@ -35,9 +35,6 @@ El azar para 23 agarres es 4.3 %.
 .
 ├── README.md
 ├── requirements.txt
-├── articulo/                      Manuscrito en LaTeX (plantilla arxiv) y figuras
-│   ├── articulo_emg.tex
-│   └── images/
 ├── notebooks/                     Pipeline del artículo, en orden de ejecución
 │   ├── 00-modelo-final-entropia-cruzada.ipynb
 │   ├── 01-lineas-base.ipynb
@@ -106,20 +103,7 @@ Los notebooks se escribieron para **Kaggle**. Las rutas por defecto apuntan a `/
 | 03 | `03-prueba-barajado` | Combinación de ventanas contiguas frente a no contiguas | No | `fold_S*.npz` del notebook 00 | `prueba_barajado/` |
 | 04 | `04-informacion-sujeto-y-confusiones` | Índice de invarianza, RSA, dentro frente a entre sujetos, confusiones, dendrograma y categorías de Feix | No | `fold_S*.npz` del notebook 00 | figuras y CSV |
 
-### Numeración anterior
-
-Durante el proyecto los notebooks tenían otra numeración, y el texto interno de los notebooks y los nombres de las carpetas de salida (`11b_db2_…`, `outputs/15_lineas_base_ce`, `outputs/16_ablacion_<ID>`) la conservan:
-
-| Repositorio | Durante el proyecto |
-|---|---|
-| 00 | 11c |
-| 01 | 15 (versión `-ce`) |
-| 02 | 16 |
-| 03 | 14 (prueba de barajado, versión `-ce`) |
-| 04 | 18 |
-| 05 | 11b (SupCon) |
-| 06 | 13 |
-| 07 | 14 (validación por sujeto del 11b) |
+Algunas carpetas de salida conservan prefijos de una numeración anterior (`11b_db2_…`, `outputs/15_lineas_base_ce`, `outputs/16_ablacion_<ID>`). No hace falta renombrarlas: los notebooks las buscan con esos nombres.
 
 `RESUME_LOSO = True` reutiliza los pliegues ya terminados. Si Kaggle corta la sesión, al volver a correr se sigue donde iba.
 
@@ -138,43 +122,6 @@ python -m venv .venv
 source .venv/bin/activate          # en Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 jupyter lab
-```
-
----
-
-## Manuscrito
-
-`articulo/articulo_emg.tex` usa la plantilla `arxiv.sty` (no incluida), `natbib` con estilo autor-año y `babel` en español. Las figuras están en `articulo/images/`. Para compilar:
-
-```bash
-cd articulo
-pdflatex articulo_emg.tex && pdflatex articulo_emg.tex
-```
-
----
-
-## Subir este proyecto a GitHub
-
-**Opción A: desde la página de GitHub y la terminal**
-
-1. En <https://github.com/new>, crea un repositorio vacío, por ejemplo `emg-agarres-loso`, **sin** README, `.gitignore` ni licencia (ya vienen aquí).
-2. En la terminal, dentro de esta carpeta:
-
-```bash
-git init
-git add .
-git commit -m "Código, resultados y manuscrito del estudio de agarres con sEMG"
-git branch -M main
-git remote add origin https://github.com/<tu-usuario>/emg-agarres-loso.git
-git push -u origin main
-```
-
-**Opción B: con GitHub CLI (`gh`)**
-
-```bash
-gh auth login
-git init && git add . && git commit -m "Código, resultados y manuscrito del estudio de agarres con sEMG"
-gh repo create emg-agarres-loso --public --source=. --remote=origin --push
 ```
 
 ---
