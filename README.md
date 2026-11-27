@@ -1,137 +1,139 @@
-# Información del sujeto y reconocimiento de agarres funcionales en representaciones de sEMG para usuarios no vistos
+# Subject information and functional grasp recognition in sEMG representations for unseen users
 
-Código y resultados de un estudio que compara una red convolucional 1D con seis líneas base de características clásicas para reconocer los **23 agarres funcionales de NinaPro DB2 (Ejercicio C)** en personas que no participaron en el entrenamiento. Todo se evalúa con **validación dejando un sujeto fuera (LOSO)** sobre los 40 sujetos.
+Code and results of a study that compares a 1D convolutional network with six classic-feature baselines for recognizing the **23 functional grasps of NinaPro DB2 (Exercise C)** in people who did not take part in training. Everything is evaluated with **leave-one-subject-out (LOSO) validation** over the 40 subjects.
 
-La pregunta no es solo qué tan bien se reconoce el agarre en un usuario nuevo. También se mide **cuánta información de la persona conserva la representación** y cuánto de la exactitud que se logra dentro de cada persona se conserva al pasar a otra.
+The question is not only how well the grasp is recognized in a new user. We also measure **how much information about the person the representation keeps**, and how much of the accuracy reached within each person is preserved when moving to another person.
 
-> Proyecto de pregrado, Universidad de Antioquia (Medellín, Colombia).
+> Undergraduate project, Universidad de Antioquia (Medellín, Colombia).
 
 ---
 
-## Resultados principales
+## Main results
 
-| Medida (40 sujetos, LOSO) | Red (codificador) | Características clásicas |
+| Measure (40 subjects, LOSO) | Network (encoder) | Classic features |
 |---|---|---|
-| Exactitud kNN entre sujetos, por ventana de 200 ms | **24.0 %** | 18.4 % (mejor línea base, B4) |
-| Exactitud kNN, ventana suavizada (N = 12) | **37.0 %** | 23.9 % (B3) |
-| Exactitud kNN, por repetición | **46.1 %** | 29.8 % (B3) |
-| Mismo clasificador lineal (LDA) sobre ambas | 25.9 % | 23.2 % (B4) |
-| Sonda de identidad del sujeto (azar: 2.6 %) | **27.5 %** | 80.3 % (sin proyectar); 46–50 % (proyección LDA) |
-| Exactitud kNN dentro del sujeto | 48.6 % | **63.0 %** |
+| Cross-subject kNN accuracy, per 200 ms window | **24.0 %** | 18.4 % (best baseline, B4) |
+| kNN accuracy, smoothed window (N = 12) | **37.0 %** | 23.9 % (B3) |
+| kNN accuracy, per repetition | **46.1 %** | 29.8 % (B3) |
+| Same linear classifier (LDA) on both | 25.9 % | 23.2 % (B4) |
+| Subject-identity probe (chance: 2.6 %) | **27.5 %** | 80.3 % (unprojected); 46–50 % (LDA projection) |
+| Within-subject kNN accuracy | 48.6 % | **63.0 %** |
 
-El azar para 23 agarres es 4.3 %.
+Chance for 23 grasps is 4.3 %.
 
-- La red supera a la mejor línea base en 5.6 puntos (IC 95 %: 4.6–6.7; 39 de 40 sujetos). Con el mismo clasificador lineal sobre las dos representaciones, la diferencia baja a 2.7 puntos. Buena parte de la ventaja viene de la supervisión con varios sujetos.
-- La ventaja se mantiene en los 30 sujetos que no participaron en la elección del modelo.
-- La red tiene mucha menos información del sujeto que las características, pero **no es invariante**: la sonda queda unas diez veces por encima del azar. Además, separa peor los agarres dentro de cada persona.
-- En la ablación sobre 10 sujetos, la entropía cruzada superó a una pérdida contrastiva supervisada (SupCon) cuyos positivos son el mismo agarre hecho por otro sujeto. Los componentes pensados para la invarianza (positivos en otro sujeto, lotes por sujeto, EA) redujeron la información del sujeto sin cambiar la exactitud.
-- Las confusiones que se repiten entre sujetos ocurren entre agarres de postura parecida. Las características clásicas confunden en buena parte los mismos pares.
+- The network beats the best baseline by 5.6 points (95 % CI: 4.6–6.7; 39 of 40 subjects). With the same linear classifier on both representations, the difference drops to 2.7 points. A good part of the advantage comes from multi-subject supervision.
+- The advantage holds in the 30 subjects that did not take part in model selection.
+- The network carries much less subject information than the features, but it is **not invariant**: the probe stays about ten times above chance. It also separates grasps worse within each person.
+- In the ablation on 10 subjects, cross-entropy outperformed a supervised contrastive loss (SupCon) whose positives are the same grasp performed by another subject. The components designed for invariance (cross-subject positives, per-subject batches, EA) reduced subject information without changing accuracy.
+- The confusions that recur across subjects occur between grasps with similar postures. The classic features largely confuse the same pairs.
 
 ---
 
-## Estructura del repositorio
+## Repository structure
 
 ```
 .
 ├── README.md
 ├── requirements.txt
-├── notebooks/                     Pipeline del artículo, en orden de ejecución
-│   ├── 00-modelo-final-entropia-cruzada.ipynb
-│   ├── 01-lineas-base.ipynb
-│   ├── 02-ablaciones.ipynb
-│   ├── 03-prueba-barajado.ipynb
-│   ├── 04-informacion-sujeto-y-confusiones.ipynb
-│   └── anteriores/                Versiones previas (sin salidas), como referencia
-│       ├── 05-supcon-entre-sujetos.ipynb
-│       ├── 06-prueba-base-nueva.ipynb
-│       └── 07-validacion-por-sujeto.ipynb
-└── resultados/
-    └── ablaciones/                Métricas LOSO de cada variante (config.json + CSV)
+├── notebooks/                     Pipeline of the paper, in execution order
+│   ├── 00-final-model-cross-entropy.ipynb
+│   ├── 01-baselines.ipynb
+│   ├── 02-ablations.ipynb
+│   ├── 03-shuffle-test.ipynb
+│   ├── 04-subject-information-and-confusions.ipynb
+│   └── previous/                  Earlier versions (without outputs), for reference
+│       ├── 05-cross-subject-supcon.ipynb
+│       ├── 06-new-database-test.ipynb
+│       └── 07-per-subject-validation.ipynb
+└── results/
+    └── ablations/                 LOSO metrics of each variant (config.json + CSV)
 ```
 
-Los notebooks principales se dejaron **con sus salidas**, así que se pueden leer en GitHub sin volver a correrlos.
+The main notebooks are kept **with their outputs**, so they can be read on GitHub without running them again. The saved outputs are from the original run and are still in Spanish; they will be in English once the notebooks are re-run.
+
+Column names, CSV files and output folders keep their original Spanish names (e.g. `sujeto`, `nivel`, `lineas_base_por_sujeto.csv`), because the code and the files in `results/` use them.
 
 ---
 
-## Datos
+## Data
 
-Los datos **no están en el repositorio**. Hay que descargarlos de la página oficial de NinaPro: <https://ninapro.hevs.ch/>. Su uso está sujeto a las condiciones de esa página.
+The data are **not included in the repository**. They must be downloaded from the official NinaPro website: <https://ninapro.hevs.ch/>. Their use is subject to the conditions of that website.
 
-- Base: **NinaPro DB2**, 40 sujetos sanos, archivos `S<n>_E2_A1.mat`. En DB2 el Ejercicio C está en `E2`.
-- Se usan los 8 electrodos del anillo, la señal `emg`, las etiquetas `restimulus` (agarres con ID 18–40) y `rerepetition`.
-- Los notebooks buscan los `.mat` de forma recursiva bajo `DATA_DIR`. Cambia esa variable en la celda de configuración si no corres en Kaggle.
+- Database: **NinaPro DB2**, 40 able-bodied subjects, files `S<n>_E2_A1.mat`. In DB2, Exercise C is in `E2`.
+- We use the 8 ring electrodes, the `emg` signal, the `restimulus` labels (grasps with ID 18–40) and `rerepetition`.
+- The notebooks search for the `.mat` files recursively under `DATA_DIR`. Change that variable in the configuration cell if you are not running on Kaggle.
 
-> El código puede unir otras bases (DB1, DB4, DB5, DB7) con la variable `DATABASES`, pero el artículo usa solo DB2.
+> The code can merge other databases (DB1, DB4, DB5, DB7) through the `DATABASES` variable, but the paper uses DB2 only.
 
 ---
 
 ## Pipeline
 
-| Paso | Detalle |
+| Step | Detail |
 |---|---|
-| Filtrado y remuestreo | Butterworth pasa-banda de orden 4 y remuestreo anti-alias (`resample_poly`) |
-| Segmentación | Ventanas de 200 ms con paso de 100 ms, dentro de cada repetición |
-| Filtro de actividad | Envolvente normalizada por el reposo del sujeto; umbral = mediana + 2·MAD del reposo. Conserva 185 834 de 227 325 ventanas |
-| Normalización | z-score por sujeto y alineamiento euclidiano (EA, *shrinkage* 0.1). Los estadísticos del sujeto de prueba se estiman **sin etiquetas** sobre su propia sesión (transductivo) |
-| Codificador | CNN 1D (291 584 parámetros) → embedding de 128 dimensiones, con una cabeza lineal de 23 clases y entropía cruzada |
-| Entrenamiento | Lotes por sujeto (8 sujetos × 23 agarres × 4 ventanas = 736), aumento de datos antes del EA, AdamW (lr 10⁻³, *weight decay* 10⁻⁴), decaimiento coseno, 125 épocas × 100 pasos, semilla 42 |
-| Evaluación | LOSO con 40 pliegues: kNN coseno (k = 15 en ventanas, k = 5 en repeticiones), centroide, margen, ARI, sonda de sujeto, índice de invarianza, RSA, razón de transferencia y pares de confusión |
-| Estadística | Bootstrap sobre sujetos (10 000 remuestreos, IC 95 %), Wilcoxon, corrección de Holm, r biserial de rangos |
+| Filtering and resampling | 4th-order Butterworth band-pass and anti-aliasing resampling (`resample_poly`) |
+| Segmentation | 200 ms windows with a 100 ms step, within each repetition |
+| Activity gate | Envelope normalized by the subject's rest; threshold = median + 2·MAD of the rest. Keeps 185,834 of 227,325 windows |
+| Normalization | Per-subject z-score and Euclidean alignment (EA, shrinkage 0.1). The statistics of the test subject are estimated **without labels** on its own session (transductive) |
+| Encoder | 1D CNN (291,584 parameters) → 128-dimensional embedding, with a linear 23-class head and cross-entropy |
+| Training | Per-subject batches (8 subjects × 23 grasps × 4 windows = 736), augmentation before EA, AdamW (lr 10⁻³, weight decay 10⁻⁴), cosine decay, 125 epochs × 100 steps, seed 42 |
+| Evaluation | 40-fold LOSO: cosine kNN (k = 15 for windows, k = 5 for repetitions), centroid, margin, ARI, subject probe, invariance index, RSA, transfer ratio and confusion pairs |
+| Statistics | Bootstrap over subjects (10,000 resamples, 95 % CI), Wilcoxon, Holm correction, rank-biserial r |
 
-### Líneas base
+### Baselines
 
-| ID | Representación |
+| ID | Representation |
 |---|---|
-| B0 | 64 características (8 por canal), Yeo-Johnson + z-score por sujeto, distancia euclidiana |
-| B1 | B0 con distancia coseno |
-| B2 | B0 calculada después del EA |
-| B3 | B2 + LDA (22 dimensiones) |
-| B4 | Características de Hudgins + VAR + MNF (48), después del EA, + LDA |
-| B5 | Espacio tangente riemanniano con recentrado por sujeto + LDA |
+| B0 | 64 features (8 per channel), Yeo-Johnson + per-subject z-score, Euclidean distance |
+| B1 | B0 with cosine distance |
+| B2 | B0 computed after EA |
+| B3 | B2 + LDA (22 dimensions) |
+| B4 | Hudgins features + VAR + MNF (48), after EA, + LDA |
+| B5 | Riemannian tangent space with per-subject recentering + LDA |
 
 ---
 
-## Cómo reproducir
+## How to reproduce
 
-Los notebooks se escribieron para **Kaggle**. Las rutas por defecto apuntan a `/kaggle/input/...` y se cambian en la primera celda de configuración de cada uno.
+The notebooks were written for **Kaggle**. The default paths point to `/kaggle/input/...` and are changed in the first configuration cell of each notebook.
 
-| Orden | Notebook | Qué hace | GPU | Entrada | Salida |
+| Order | Notebook | What it does | GPU | Input | Output |
 |---|---|---|---|---|---|
-| 00 | `00-modelo-final-entropia-cruzada` | Entrena el codificador en los 40 pliegues LOSO, calcula las métricas y guarda los embeddings | Sí (probado con 2 × T4) | `.mat` de DB2 | `fold_S*.npz`, `loso_metrics.csv`, figuras, `final/` |
-| 01 | `01-lineas-base` | Calcula B0–B5, las compara con el codificador y corre la sonda sobre LDA y la comprobación en los 30 sujetos que no entraron en la ablación | No | `.mat` + carpeta de `fold_S*.npz` del notebook 00 (`MODEL_DIR_NAME`) | `outputs/15_lineas_base_ce` |
-| 02 | `02-ablaciones` | Una corrida por variante (`ABLATION = "A0b"`, `"A1"`, `"A2b"`, …) sobre 10 sujetos fijos (S2, S6, …, S38) | Sí | `.mat` | `outputs/16_ablacion_<ID>` |
-| 03 | `03-prueba-barajado` | Combinación de ventanas contiguas frente a no contiguas | No | `fold_S*.npz` del notebook 00 | `prueba_barajado/` |
-| 04 | `04-informacion-sujeto-y-confusiones` | Índice de invarianza, RSA, dentro frente a entre sujetos, confusiones, dendrograma y categorías de Feix | No | `fold_S*.npz` del notebook 00 | figuras y CSV |
+| 00 | `00-final-model-cross-entropy` | Trains the encoder on the 40 LOSO folds, computes the metrics and saves the embeddings | Yes (tested with 2 × T4) | DB2 `.mat` files | `fold_S*.npz`, `loso_metrics.csv`, figures, `final/` |
+| 01 | `01-baselines` | Computes B0–B5, compares them with the encoder, and runs the probe on LDA and the check on the 30 subjects that were not in the ablation | No | `.mat` + folder with the `fold_S*.npz` from notebook 00 (`MODEL_DIR_NAME`) | `outputs/15_lineas_base_ce` |
+| 02 | `02-ablations` | One run per variant (`ABLATION = "A0b"`, `"A1"`, `"A2b"`, …) on 10 fixed subjects (S2, S6, …, S38) | Yes | `.mat` | `outputs/16_ablacion_<ID>` |
+| 03 | `03-shuffle-test` | Combining contiguous vs. non-contiguous windows | No | `fold_S*.npz` from notebook 00 | `prueba_barajado/` |
+| 04 | `04-subject-information-and-confusions` | Invariance index, RSA, within vs. cross-subject, confusions, dendrogram and Feix categories | No | `fold_S*.npz` from notebook 00 | figures and CSV |
 
-Algunas carpetas de salida conservan prefijos de una numeración anterior (`11b_db2_…`, `outputs/15_lineas_base_ce`, `outputs/16_ablacion_<ID>`). No hace falta renombrarlas: los notebooks las buscan con esos nombres.
+Some output folders keep prefixes from an earlier numbering (`11b_db2_…`, `outputs/15_lineas_base_ce`, `outputs/16_ablacion_<ID>`). There is no need to rename them: the notebooks look them up by those names.
 
-`RESUME_LOSO = True` reutiliza los pliegues ya terminados. Si Kaggle corta la sesión, al volver a correr se sigue donde iba.
+`RESUME_LOSO = True` reuses the folds that are already finished. If Kaggle ends the session, re-running continues where it left off.
 
-### Sobre las ablaciones
+### About the ablations
 
-En `resultados/ablaciones/` está la salida de cada corrida, y su `config.json` dice exactamente qué se cambió.
+`results/ablations/` contains the output of each run, and its `config.json` states exactly what was changed.
 
-- **Variantes de un solo factor sobre A0b**: `A0b` (referencia SupCon), `A1`, `A2b`, `A3b` y `A4b`. Son las que se reportan como tales en el artículo.
-- **Secuencia acumulada**: `A2`, `A3`, `A4`, `A5` y `A6` arrastraron cambios de las corridas anteriores, porque se ejecutaron en el mismo kernel antes de corregir el notebook. Por eso no son de un solo factor. El artículo reporta `A4`, `A5` y `A6` solo como secuencia acumulada; `A2` y `A3` no se usan.
-- El notebook `02-ablaciones.ipynb` del repositorio ya trae la corrección: restablece la configuración base antes de cada corrida y comprueba que los datos sean los mismos.
+- **Single-factor variants on A0b**: `A0b` (SupCon reference), `A1`, `A2b`, `A3b` and `A4b`. These are the ones reported as such in the paper.
+- **Cumulative sequence**: `A2`, `A3`, `A4`, `A5` and `A6` carried over changes from earlier runs, because they were run in the same kernel before the notebook was fixed. That is why they are not single-factor. The paper reports `A4`, `A5` and `A6` only as a cumulative sequence; `A2` and `A3` are not used.
+- The `02-ablations.ipynb` notebook in the repository already includes the fix: it restores the base configuration before each run and checks that the data are the same.
 
-### Entorno local
+### Local environment
 
 ```bash
 python -m venv .venv
-source .venv/bin/activate          # en Windows: .venv\Scripts\activate
+source .venv/bin/activate          # on Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 jupyter lab
 ```
 
 ---
 
-## Cita
+## Citation
 
-Si usas este código, cita el artículo (referencia por completar cuando se publique) y la base de datos:
+If you use this code, please cite the paper (reference to be completed upon publication) and the database:
 
-> Atzori, M., Gijsberts, A., Castellini, C., Caputo, B., Hager, A.-G. M., Elsig, S., Giatsidis, G., Bassetto, F., y Müller, H. (2014). Electromyography data for non-invasive naturally-controlled robotic hand prostheses. *Scientific Data, 1*, 140053. https://doi.org/10.1038/sdata.2014.53
+> Atzori, M., Gijsberts, A., Castellini, C., Caputo, B., Hager, A.-G. M., Elsig, S., Giatsidis, G., Bassetto, F., & Müller, H. (2014). Electromyography data for non-invasive naturally-controlled robotic hand prostheses. *Scientific Data, 1*, 140053. https://doi.org/10.1038/sdata.2014.53
 
-## Agradecimientos
+## Acknowledgments
 
-Laboratorio de Sistemas de Información Inteligentes (In2Lab) y Grupo de Investigación en Bioinstrumentación e Ingeniería Clínica (GIBIC), Universidad de Antioquia.
+Intelligent Information Systems Laboratory (In2Lab) and Bioinstrumentation and Clinical Engineering Research Group (GIBIC), Universidad de Antioquia.

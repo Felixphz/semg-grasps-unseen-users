@@ -1,7 +1,7 @@
-# Datos de NinaPro (descargar de https://ninapro.hevs.ch/)
+# NinaPro data (download from https://ninapro.hevs.ch/)
 *.mat
 data/
-# Salidas pesadas que generan los notebooks
+# Large outputs produced by the notebooks
 outputs/
 *.npz
 *.pt
@@ -21,6 +21,6 @@ __pycache__/
 .ipynb_checkpoints/
 .venv/
 .env
-# Sistema
+# System
 .DS_Store
 Thumbs.db

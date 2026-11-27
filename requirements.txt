@@ -5,5 +5,5 @@ matplotlib
 scikit-learn
 joblib
 torch
-umap-learn   # opcional: los notebooks usan t-SNE si no está instalado
+umap-learn   # optional: the notebooks use t-SNE if it is not installed
 jupyterlab
